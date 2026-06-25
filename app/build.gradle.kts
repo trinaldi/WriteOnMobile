@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.trinaldi.writeonmobile"
+    namespace = "com.trinaldi.writeon"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.trinaldi.writeonmobile"
+        applicationId = "com.trinaldi.writeon"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

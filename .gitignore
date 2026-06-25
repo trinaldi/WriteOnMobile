@@ -1,15 +1,60 @@
 *.iml
-.gradle
+.gradle/
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.idea/
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# Pastas de build geradas pelo Gradle (raiz do projeto e do módulo app)
+/build/
+/app/build/
+*/build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/gradle.xml
+.idea/misc.xml
+.idea/runConfigurations.xml
+
+# Arquivos locais que não devem ir pro repositório (SDK path, chaves, etc)
+local.properties
+
+# Cache do Gradle
+.gradle/
+gradle-app.setting
+
+# Arquivos de log
+*.log
+
+# Keystore (NUNCA versione sua chave de assinatura do app)
+*.jks
+*.keystore
+
+# Captures e screenshots de testes
+/captures
+.navigation/
+
+# NDK
+.externalNativeBuild/
+.cxx/
+
+# Arquivos gerados de teste/cobertura
+/app/release/
+/app/debug/
+
+# macOS
+.DS_Store
+
+# Arquivos do sistema operacional Windows
+Thumbs.db

@@ -1,4 +1,4 @@
-package com.trinaldi.writeonmobile
+package com.trinaldi.writeon
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

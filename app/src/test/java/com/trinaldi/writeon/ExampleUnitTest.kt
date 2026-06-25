@@ -1,4 +1,4 @@
-package com.trinaldi.writeonmobile
+package com.trinaldi.writeon
 
 import org.junit.Test
 

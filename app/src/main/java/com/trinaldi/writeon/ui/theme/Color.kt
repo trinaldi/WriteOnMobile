@@ -1,4 +1,4 @@
-package com.trinaldi.writeonmobile.ui.theme
+package com.trinaldi.writeon.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
