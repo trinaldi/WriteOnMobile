@@ -3,42 +3,53 @@ package com.trinaldi.writeon.ui.navigation
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.*
+import com.trinaldi.writeon.WriteOnApplication
 import com.trinaldi.writeon.data.local.TokenManager
+import com.trinaldi.writeon.data.repository.RemoteAffirmationRepository
 import com.trinaldi.writeon.data.repository.RemoteAuthRepository
+import com.trinaldi.writeon.ui.affirmation.AffirmationViewModel
 import com.trinaldi.writeon.ui.home.HomeScreen
 import com.trinaldi.writeon.ui.login.LoginScreen
 import com.trinaldi.writeon.ui.login.LoginViewModel
-
 @Composable
 fun NavGraph() {
 
     val navController = rememberNavController()
     val context = LocalContext.current
 
+    val app = context.applicationContext as WriteOnApplication
+    val apiService = app.apiService
+
     val tokenManager = remember { TokenManager(context) }
+
+    val loginViewModel = remember {
+        LoginViewModel(
+            RemoteAuthRepository(apiService),
+            tokenManager
+        )
+    }
+
+    val affirmationViewModel = remember {
+        AffirmationViewModel(
+            RemoteAffirmationRepository(apiService)
+        )
+    }
+
+    val loginUiState by loginViewModel.uiState.collectAsState()
 
     var startDestination by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
         val token = tokenManager.getToken()
 
-        startDestination = if (token.isNullOrEmpty()) {
-            "login"
-        } else {
+        startDestination = if (!token.isNullOrEmpty()) {
             "home"
+        } else {
+            "login"
         }
     }
 
     if (startDestination == null) return
-
-    val viewModel = remember {
-        LoginViewModel(
-            RemoteAuthRepository(),
-            tokenManager
-        )
-    }
-
-    val uiState by viewModel.uiState.collectAsState()
 
     NavHost(
         navController = navController,
@@ -47,19 +58,23 @@ fun NavGraph() {
 
         composable("login") {
             LoginScreen(
-                uiState = uiState,
-                onEmailChange = viewModel::onEmailChange,
-                onPasswordChange = viewModel::onPasswordChange,
+                uiState = loginUiState,
+                onEmailChange = loginViewModel::onEmailChange,
+                onPasswordChange = loginViewModel::onPasswordChange,
                 onLoginClick = {
-                    viewModel.login { result ->
-                        navController.navigate("home")
+                    loginViewModel.login { result ->
+                        navController.navigate("home") {
+                            popUpTo("login") { inclusive = true }
+                        }
                     }
                 }
             )
         }
 
         composable("home") {
-            HomeScreen()
+            HomeScreen(
+                viewModel = affirmationViewModel
+            )
         }
     }
 }

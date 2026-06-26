@@ -36,19 +36,13 @@ class LoginViewModel(
                 error = null
             )
 
-            authRepository.login(
+            val result = authRepository.login(
                 _uiState.value.email,
                 _uiState.value.password
-            )
-                .onSuccess { result ->
-                    tokenManager.saveSession(result.token, result.user.email)
-                    onSuccess(result)
-                }
-                .onFailure {
-                    _uiState.value = _uiState.value.copy(
-                        error = it.message
-                    )
-                }
+            ).getOrThrow()
+
+            tokenManager.saveToken(result.token)
+            onSuccess(result)
 
             _uiState.value = _uiState.value.copy(
                 isLoading = false

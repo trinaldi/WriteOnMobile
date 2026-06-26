@@ -1,0 +1,41 @@
+package com.trinaldi.writeon.ui.affirmation
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.trinaldi.writeon.data.repository.AffirmationRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+class AffirmationViewModel(
+    private val affirmationRepository: AffirmationRepository,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(AffirmationUiState())
+    val uiState = _uiState.asStateFlow()
+
+    init {
+        load()
+    }
+    fun load() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true)
+
+            val result = affirmationRepository.getAffirmations()
+
+            result
+                .onSuccess { list ->
+                    _uiState.value = _uiState.value.copy(
+                        affirmations = list,
+                        isLoading = false
+                    )
+                }
+                .onFailure {
+                    _uiState.value = _uiState.value.copy(
+                        error = it.message,
+                        isLoading = false
+                    )
+                }
+        }
+    }
+}

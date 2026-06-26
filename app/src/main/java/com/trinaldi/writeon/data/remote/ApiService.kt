@@ -1,5 +1,7 @@
 package com.trinaldi.writeon.data.remote
 
+import com.trinaldi.writeon.data.remote.dto.GetAffirmationRequestDto
+import com.trinaldi.writeon.data.remote.dto.GetAffirmationResponseDto
 import com.trinaldi.writeon.data.remote.dto.LoginRequestDto
 import com.trinaldi.writeon.data.remote.dto.LoginResponseDto
 import retrofit2.http.Body
@@ -11,4 +13,9 @@ interface ApiService {
     suspend fun login(
         @Body request: LoginRequestDto
     ): LoginResponseDto
+
+    @POST(".")
+    suspend fun getAffirmations(
+        @Body request: GetAffirmationRequestDto
+    ): GetAffirmationResponseDto
 }
