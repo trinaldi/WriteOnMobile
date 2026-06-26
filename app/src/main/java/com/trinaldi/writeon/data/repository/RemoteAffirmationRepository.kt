@@ -1,8 +1,11 @@
 package com.trinaldi.writeon.data.repository
 
+import android.R.attr.data
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationRequestDto
 import com.trinaldi.writeon.domain.model.Affirmation
 import com.trinaldi.writeon.data.remote.ApiService
+import com.trinaldi.writeon.data.remote.dto.AddAffirmationRequestDto
+import com.trinaldi.writeon.data.remote.dto.AddAffirmationResponseDto
 
 class RemoteAffirmationRepository(
     private val apiService: ApiService
@@ -48,10 +51,57 @@ class RemoteAffirmationRepository(
 
     override suspend fun addAffirmation(
         body: String,
-        author: String,
+        author: String?,
         show: Boolean
     ): Result<Affirmation> {
-        TODO("Not yet implemented")
+        return try {
+            val query = """
+                mutation AddAffirmation(${'$'}body: String, ${'$'}author: String, ${'$'}show: Boolean) {
+                  addAffirmation(input: {
+                    body: ${'$'}body,
+                    author: ${'$'}author,
+                    show: ${'$'}show
+                  }) {
+                    errors
+                    affirmation {
+                      id
+                      body
+                      author
+                      show
+                    }
+                  }
+                }
+            """.trimIndent()
+
+
+            val response = apiService.addAffirmation(
+                AddAffirmationRequestDto(
+                    query = query,
+                    variables = AddAffirmationRequestDto.Variables(
+                        body = body,
+                        author = author,
+                        show = show
+                    )
+                )
+            )
+
+            val payload = response.data?.addAffirmation
+                ?: return Result.failure(Exception("Empty response"))
+
+            val affirmationDto = payload.affirmation
+                ?: return Result.failure(Exception("No affirmation returned"))
+
+            return Result.success(
+                Affirmation(
+                    id = affirmationDto.id,
+                    body = affirmationDto.body,
+                    author = affirmationDto.author,
+                    show = affirmationDto.show
+                )
+            )
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
     override suspend fun toggleAffirmation(affirmationId: String): Result<Affirmation> {

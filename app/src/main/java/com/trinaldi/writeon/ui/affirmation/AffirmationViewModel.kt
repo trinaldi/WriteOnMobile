@@ -13,6 +13,16 @@ class AffirmationViewModel(
 
     private val _uiState = MutableStateFlow(AffirmationUiState())
     val uiState = _uiState.asStateFlow()
+    var showAddSheet = MutableStateFlow(false)
+        private set
+
+    fun openAddSheet() {
+        showAddSheet.value = true
+    }
+
+    fun closeAddSheet() {
+        showAddSheet.value = false
+    }
 
     init {
         load()
@@ -36,6 +46,18 @@ class AffirmationViewModel(
                         isLoading = false
                     )
                 }
+        }
+    }
+
+    fun addAffirmation(body: String, author: String?) {
+        viewModelScope.launch {
+            val result = affirmationRepository.addAffirmation(body, author, true)
+
+            result.onSuccess { newItem ->
+                _uiState.value = _uiState.value.copy(
+                    affirmations = listOf(newItem) + _uiState.value.affirmations
+                )
+            }
         }
     }
 }

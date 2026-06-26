@@ -1,6 +1,5 @@
 package com.trinaldi.writeon.data.repository
 
-import com.trinaldi.writeon.data.remote.dto.GetAffirmationResponseDto
 import com.trinaldi.writeon.domain.model.Affirmation
 
 interface AffirmationRepository {
@@ -9,7 +8,7 @@ interface AffirmationRepository {
 
   suspend fun addAffirmation(
     body: String,
-    author: String,
+    author: String?,
     show: Boolean
   ): Result<Affirmation>
 

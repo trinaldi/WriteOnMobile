@@ -1,5 +1,8 @@
 package com.trinaldi.writeon.data.remote
 
+import com.trinaldi.writeon.data.remote.dto.AddAffirmationRequestDto
+import com.trinaldi.writeon.data.remote.dto.AddAffirmationResponseDto
+import com.trinaldi.writeon.data.remote.dto.AffirmationDto
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationRequestDto
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationResponseDto
 import com.trinaldi.writeon.data.remote.dto.LoginRequestDto
@@ -18,4 +21,9 @@ interface ApiService {
     suspend fun getAffirmations(
         @Body request: GetAffirmationRequestDto
     ): GetAffirmationResponseDto
+
+    @POST(".")
+    suspend fun addAffirmation(
+        @Body request: AddAffirmationRequestDto
+    ): AddAffirmationResponseDto
 }
