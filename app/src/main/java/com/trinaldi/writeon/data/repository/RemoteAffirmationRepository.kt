@@ -6,6 +6,7 @@ import com.trinaldi.writeon.domain.model.Affirmation
 import com.trinaldi.writeon.data.remote.ApiService
 import com.trinaldi.writeon.data.remote.dto.AddAffirmationRequestDto
 import com.trinaldi.writeon.data.remote.dto.AddAffirmationResponseDto
+import com.trinaldi.writeon.data.remote.dto.ToggleAffirmationRequestDto
 
 class RemoteAffirmationRepository(
     private val apiService: ApiService
@@ -105,6 +106,45 @@ class RemoteAffirmationRepository(
     }
 
     override suspend fun toggleAffirmation(affirmationId: String): Result<Affirmation> {
-        TODO("Not yet implemented")
+      return try {
+          val query = """
+                  mutation ToggleAffirmation(${'$'}affirmationId: String!){
+                      toggleAffirmation(input: { affirmationId: ${'$'}affirmationId }) {
+                        errors
+                        affirmation {
+                          id
+                          body
+                          show
+                        }
+                      }
+                    }
+          """.trimIndent()
+
+          val response = apiService.toggleAffirmation(
+              ToggleAffirmationRequestDto(
+                  query = query,
+                  variables = ToggleAffirmationRequestDto.Variables(
+                      affirmationId = affirmationId,
+                  )
+              )
+          )
+
+          val payload = response.data?.toggleAffirmation
+              ?: return Result.failure(Exception("Empty response"))
+
+          val affirmationDto = payload.affirmation
+              ?: return Result.failure(Exception("No affirmation returned"))
+
+          return Result.success(
+              Affirmation(
+                  id = affirmationDto.id,
+                  body = affirmationDto.body,
+                  author = affirmationDto.author,
+                  show = affirmationDto.show
+              )
+          )
+      } catch (e: Exception) {
+          Result.failure(e)
+      }
     }
 }

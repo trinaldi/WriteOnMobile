@@ -6,10 +6,8 @@ import com.trinaldi.writeon.data.remote.ApiService
 import com.trinaldi.writeon.data.remote.RetrofitClient
 
 class WriteOnApplication : Application() {
-
     lateinit var apiService: ApiService
         private set
-
     lateinit var tokenManager: TokenManager
         private set
 
@@ -17,7 +15,6 @@ class WriteOnApplication : Application() {
         super.onCreate()
 
         tokenManager = TokenManager(applicationContext)
-
         apiService = RetrofitClient.createApiService(tokenManager)
     }
 }

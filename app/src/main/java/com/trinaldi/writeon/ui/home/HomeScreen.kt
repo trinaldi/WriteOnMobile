@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -15,6 +16,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import com.trinaldi.writeon.ui.affirmation.AddAffirmationForm
 import com.trinaldi.writeon.ui.affirmation.AffirmationScreen
 import com.trinaldi.writeon.ui.affirmation.AffirmationViewModel
@@ -72,9 +74,24 @@ fun HomeScreen(
           }
         }
 
-        state.affirmations.isNotEmpty() -> {
+        state.affirmations.isEmpty() -> {
+          Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+          ) {
+            Text(
+              text = "No affirmations yet.\nTap + to create your first one.",
+              style = MaterialTheme.typography.bodyLarge,
+              textAlign = TextAlign.Center
+            )
+          }
+        }
+        else -> {
           AffirmationScreen(
-            affirmations = state.affirmations
+            affirmations = state.affirmations,
+            onHide = { affirmation ->
+              viewModel.toggleAffirmation(affirmation.id)
+            }
           )
         }
       }

@@ -7,6 +7,8 @@ import com.trinaldi.writeon.data.remote.dto.GetAffirmationRequestDto
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationResponseDto
 import com.trinaldi.writeon.data.remote.dto.LoginRequestDto
 import com.trinaldi.writeon.data.remote.dto.LoginResponseDto
+import com.trinaldi.writeon.data.remote.dto.ToggleAffirmationRequestDto
+import com.trinaldi.writeon.data.remote.dto.ToggleAffirmationResponseDto
 import retrofit2.http.Body
 import retrofit2.http.POST
 
@@ -26,4 +28,9 @@ interface ApiService {
     suspend fun addAffirmation(
         @Body request: AddAffirmationRequestDto
     ): AddAffirmationResponseDto
+
+    @POST(".")
+    suspend fun toggleAffirmation(
+        @Body request: ToggleAffirmationRequestDto
+    ): ToggleAffirmationResponseDto
 }

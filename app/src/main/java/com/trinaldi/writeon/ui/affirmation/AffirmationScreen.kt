@@ -6,6 +6,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +23,7 @@ import com.trinaldi.writeon.domain.model.Affirmation
 @Composable
 fun AffirmationScreen(
     affirmations: List<Affirmation>,
+    onHide: (Affirmation) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val pagerState = rememberPagerState(
@@ -26,14 +31,28 @@ fun AffirmationScreen(
         pageCount = { affirmations.size }
     )
 
-    Box(
-        modifier = modifier.fillMaxSize()
-    ) {
-        HorizontalPager(
-            state = pagerState,
+    HorizontalPager(
+        state = pagerState,
+        modifier = Modifier.fillMaxSize()
+    ) { page ->
+        val affirmation = affirmations[page]
+
+        Box(
             modifier = Modifier.fillMaxSize()
-        ) { page ->
-            val affirmation = affirmations[page]
+        ) {
+
+            IconButton(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(8.dp),
+                onClick = { onHide(affirmation) }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.VisibilityOff,
+                    contentDescription = "Hide affirmation",
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
+            }
 
             Column(
                 modifier = Modifier
@@ -68,28 +87,25 @@ fun AffirmationScreen(
 
                 Spacer(modifier = Modifier.height(32.dp))
 
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally
+                Row(
+                    horizontalArrangement = Arrangement.Center
                 ) {
-                    Row(
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        repeat(affirmations.size) { index ->
-                            val selected = index == page
+                    repeat(affirmations.size) { index ->
+                        val selected = index == page
 
-                            Box(
-                                modifier = Modifier
-                                    .padding(3.dp)
-                                    .size(if (selected) 7.dp else 5.dp)
-                                    .background(
-                                        color = if (selected)
+                        Box(
+                            modifier = Modifier
+                                .padding(3.dp)
+                                .size(if (selected) 7.dp else 5.dp)
+                                .background(
+                                    color =
+                                        if (selected)
                                             MaterialTheme.colorScheme.primary
                                         else
                                             MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                                        shape = CircleShape
-                                    )
-                            )
-                        }
+                                    shape = CircleShape
+                                )
+                        )
                     }
                 }
             }

@@ -55,7 +55,21 @@ class AffirmationViewModel(
 
             result.onSuccess { newItem ->
                 _uiState.value = _uiState.value.copy(
-                    affirmations = listOf(newItem) + _uiState.value.affirmations
+                    affirmations = _uiState.value.affirmations + listOf(newItem)
+                )
+            }
+        }
+    }
+
+    fun toggleAffirmation(affirmationId: String) {
+        viewModelScope.launch {
+            val result = affirmationRepository.toggleAffirmation(affirmationId)
+
+            result.onSuccess {
+                load()
+            }.onFailure {
+                _uiState.value = _uiState.value.copy(
+                    error = it.message
                 )
             }
         }

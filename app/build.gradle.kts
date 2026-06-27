@@ -85,4 +85,5 @@ dependencies {
 
   // Icons
   implementation("androidx.compose.material:material-icons-core")
+  implementation("androidx.compose.material:material-icons-extended:1.7.8")
 }
