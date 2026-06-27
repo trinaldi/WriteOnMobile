@@ -1,40 +1,100 @@
 package com.trinaldi.writeon.ui.home
 
-import android.text.Layout
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import com.trinaldi.writeon.data.local.TokenManager
+import androidx.compose.ui.text.style.TextAlign
+import com.trinaldi.writeon.ui.affirmation.AddAffirmationForm
+import com.trinaldi.writeon.ui.affirmation.AffirmationScreen
+import com.trinaldi.writeon.ui.affirmation.AffirmationViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+  viewModel: AffirmationViewModel
+) {
+  val state by viewModel.uiState.collectAsState()
+  val sheetState = rememberModalBottomSheetState(
+    skipPartiallyExpanded = true
+  )
 
-  val context = LocalContext.current
-  val tokenManager = remember { TokenManager(context) }
-
-  val scope = rememberCoroutineScope()
-
-  var email by remember { mutableStateOf("") }
-
-  LaunchedEffect(Unit) {
-    email = tokenManager.getEmail() ?: ""
+  val showSheet by viewModel.showAddSheet.collectAsState()
+  if (showSheet) {
+    ModalBottomSheet(
+      onDismissRequest = { viewModel.closeAddSheet() },
+      sheetState = sheetState
+    ) {
+      AddAffirmationForm(
+        onSubmit = { body, author ->
+          viewModel.addAffirmation(body, author)
+          viewModel.closeAddSheet()
+        }
+      )
+    }
   }
+  Scaffold(
+    floatingActionButton = {
+      FloatingActionButton(
+        onClick = { viewModel.openAddSheet() }
+      ) {
+        Text("+")
+      }
+    }
+  ) { padding ->
+    Box(modifier = Modifier.padding(padding)) {
+      when {
+        state.isLoading -> {
+          Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+          ) {
+            CircularProgressIndicator()
+          }
+        }
 
+        state.error != null -> {
+          Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+          ) {
+            Text(state.error!!)
+          }
+        }
 
-  Box(
-    modifier = Modifier.fillMaxSize(),
-    contentAlignment = Alignment.Center
-  ) {
-    Text(text = "Hello, $email")
+        state.affirmations.isEmpty() -> {
+          Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+          ) {
+            Text(
+              text = "No affirmations yet.\nTap + to create your first one.",
+              style = MaterialTheme.typography.bodyLarge,
+              textAlign = TextAlign.Center
+            )
+          }
+        }
+        else -> {
+          AffirmationScreen(
+            affirmations = state.affirmations,
+            onHide = { affirmation ->
+              viewModel.toggleAffirmation(affirmation.id)
+            }
+          )
+        }
+      }
+    }
   }
 }

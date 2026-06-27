@@ -46,6 +46,7 @@ android {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
   }
+
   buildFeatures {
     compose = true
     buildConfig = true
@@ -81,4 +82,8 @@ dependencies {
 
   // test
   testImplementation("junit:junit:4.13.2")
+
+  // Icons
+  implementation("androidx.compose.material:material-icons-core")
+  implementation("androidx.compose.material:material-icons-extended:1.7.8")
 }

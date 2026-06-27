@@ -1,23 +1,28 @@
 package com.trinaldi.writeon.data.remote
 
+import android.annotation.SuppressLint
+import android.content.Context
 import com.trinaldi.writeon.BuildConfig
+import com.trinaldi.writeon.WriteOnApplication
+import com.trinaldi.writeon.data.local.TokenManager
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-
 object RetrofitClient {
 
-    private val logging = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
-    }
+    fun createApiService(tokenManager: TokenManager): ApiService {
 
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(logging)
-        .build()
+        val logging = HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        }
 
-    val apiService: ApiService by lazy {
-        Retrofit.Builder()
+        val client = OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor(tokenManager))
+            .addInterceptor(logging)
+            .build()
+
+        return Retrofit.Builder()
             .baseUrl(BuildConfig.API_BASE_URL)
             .client(client)
             .addConverterFactory(GsonConverterFactory.create())

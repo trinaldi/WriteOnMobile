@@ -1,11 +1,13 @@
 package com.trinaldi.writeon.data.repository
 
-import com.trinaldi.writeon.data.remote.RetrofitClient
 import com.trinaldi.writeon.data.remote.dto.LoginRequestDto
+import com.trinaldi.writeon.data.remote.ApiService
 import com.trinaldi.writeon.domain.model.LoginResult
 import com.trinaldi.writeon.domain.model.User
 
-class RemoteAuthRepository : AuthRepository {
+class RemoteAuthRepository(
+    private val apiService: ApiService
+) : AuthRepository {
 
     override suspend fun login(
         email: String,
@@ -26,19 +28,18 @@ class RemoteAuthRepository : AuthRepository {
                 }
             """.trimIndent()
 
-            val response =
-                RetrofitClient.apiService.login(
-                    LoginRequestDto(
-                        query = query,
-                        variables =
-                            LoginRequestDto.Variables(
-                                email = email,
-                                password = password
-                            )
+            val response = apiService.login(
+                LoginRequestDto(
+                    query = query,
+                    variables = LoginRequestDto.Variables(
+                        email = email,
+                        password = password
                     )
                 )
+            )
 
-            val loginUser = response.data!!.loginUser
+            val loginUser = response.data?.loginUser
+                ?: return Result.failure(Exception("Empty login response"))
 
             Result.success(
                 LoginResult(
@@ -49,7 +50,6 @@ class RemoteAuthRepository : AuthRepository {
                     token = loginUser.token
                 )
             )
-
 
         } catch (e: Exception) {
             Result.failure(e)
