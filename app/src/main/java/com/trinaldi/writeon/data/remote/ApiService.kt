@@ -3,8 +3,10 @@ package com.trinaldi.writeon.data.remote
 import com.trinaldi.writeon.data.remote.dto.AddAffirmationRequestDto
 import com.trinaldi.writeon.data.remote.dto.AddAffirmationResponseDto
 import com.trinaldi.writeon.data.remote.dto.AffirmationDto
+import com.trinaldi.writeon.data.remote.dto.GetAffirmationDataDto
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationRequestDto
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationResponseDto
+import com.trinaldi.writeon.data.remote.dto.GraphQLResponseDto
 import com.trinaldi.writeon.data.remote.dto.LoginRequestDto
 import com.trinaldi.writeon.data.remote.dto.LoginResponseDto
 import com.trinaldi.writeon.data.remote.dto.ToggleAffirmationRequestDto
@@ -22,7 +24,7 @@ interface ApiService {
     @POST(".")
     suspend fun getAffirmations(
         @Body request: GetAffirmationRequestDto
-    ): GetAffirmationResponseDto
+    ): GraphQLResponseDto<GetAffirmationDataDto>
 
     @POST(".")
     suspend fun addAffirmation(
