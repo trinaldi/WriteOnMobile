@@ -7,3 +7,4 @@ data class AffirmationUiState(
     val isLoading: Boolean = false,
     val error: String? = null
 )
+

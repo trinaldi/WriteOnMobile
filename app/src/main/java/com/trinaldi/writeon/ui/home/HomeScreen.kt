@@ -12,26 +12,32 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.navigation.NavController
 import com.trinaldi.writeon.ui.affirmation.AddAffirmationForm
 import com.trinaldi.writeon.ui.affirmation.AffirmationScreen
 import com.trinaldi.writeon.ui.affirmation.AffirmationViewModel
+import com.trinaldi.writeon.ui.common.UiEvent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-  viewModel: AffirmationViewModel
+  viewModel: AffirmationViewModel,
+  navController: NavController,
+
 ) {
-  val state by viewModel.uiState.collectAsState()
   val sheetState = rememberModalBottomSheetState(
     skipPartiallyExpanded = true
   )
 
   val showSheet by viewModel.showAddSheet.collectAsState()
+  val state by viewModel.uiState.collectAsState()
+
   if (showSheet) {
     ModalBottomSheet(
       onDismissRequest = { viewModel.closeAddSheet() },

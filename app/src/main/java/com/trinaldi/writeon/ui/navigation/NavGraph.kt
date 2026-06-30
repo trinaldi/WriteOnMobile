@@ -8,9 +8,11 @@ import com.trinaldi.writeon.data.local.TokenManager
 import com.trinaldi.writeon.data.repository.RemoteAffirmationRepository
 import com.trinaldi.writeon.data.repository.RemoteAuthRepository
 import com.trinaldi.writeon.ui.affirmation.AffirmationViewModel
+import com.trinaldi.writeon.ui.common.UiEvent
 import com.trinaldi.writeon.ui.home.HomeScreen
 import com.trinaldi.writeon.ui.login.LoginScreen
 import com.trinaldi.writeon.ui.login.LoginViewModel
+
 @Composable
 fun NavGraph() {
 
@@ -26,12 +28,6 @@ fun NavGraph() {
         LoginViewModel(
             RemoteAuthRepository(apiService),
             tokenManager
-        )
-    }
-
-    val affirmationViewModel = remember {
-        AffirmationViewModel(
-            RemoteAffirmationRepository(apiService)
         )
     }
 
@@ -72,8 +68,28 @@ fun NavGraph() {
         }
 
         composable("home") {
+            val affirmationViewModel = remember {
+                AffirmationViewModel(
+                    RemoteAffirmationRepository(apiService),
+                    tokenManager
+                )
+            }
+
+            LaunchedEffect(Unit) {
+                affirmationViewModel.events.collect { event ->
+                    when (event) {
+                        UiEvent.Logout, UiEvent.NavigateToLogin -> {
+                            navController.navigate("login") {
+                                popUpTo(0) { inclusive = true }
+                            }
+                        }
+                    }
+                }
+            }
+
             HomeScreen(
-                viewModel = affirmationViewModel
+                viewModel = affirmationViewModel,
+                navController = navController,
             )
         }
     }
