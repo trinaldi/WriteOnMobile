@@ -9,9 +9,10 @@ import com.trinaldi.writeon.data.repository.RemoteAffirmationRepository
 import com.trinaldi.writeon.data.repository.RemoteAuthRepository
 import com.trinaldi.writeon.ui.affirmation.AffirmationViewModel
 import com.trinaldi.writeon.ui.common.UiEvent
-import com.trinaldi.writeon.ui.home.HomeScreen
+import com.trinaldi.writeon.ui.affirmation.AffirmationsScreen
 import com.trinaldi.writeon.ui.login.LoginScreen
 import com.trinaldi.writeon.ui.login.LoginViewModel
+import com.trinaldi.writeon.ui.main.MainScreen
 
 @Composable
 fun NavGraph() {
@@ -87,9 +88,13 @@ fun NavGraph() {
                 }
             }
 
-            HomeScreen(
-                viewModel = affirmationViewModel,
-                navController = navController,
+            MainScreen(
+                affirmationViewModel = affirmationViewModel,
+                onLogout = {
+                    navController.navigate("login") {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
             )
         }
     }
