@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import com.trinaldi.writeon.ui.affirmation.AffirmationViewModel
 import com.trinaldi.writeon.ui.affirmation.AffirmationsScreen
+import com.trinaldi.writeon.ui.common.WriteOnTopBar
 import com.trinaldi.writeon.ui.diary.DiaryScreen
 
 @Composable
@@ -28,6 +29,7 @@ fun MainScreen(
     var selectedTab by remember { mutableIntStateOf(1) }
 
     Scaffold(
+        topBar = { WriteOnTopBar() },
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
@@ -55,7 +57,9 @@ fun MainScreen(
         }
     ) { innerPadding ->
         when (selectedTab) {
-            1 -> DiaryScreen()
+            1 -> DiaryScreen(
+                modifier = Modifier.padding(innerPadding)
+            )
             0 -> AffirmationsScreen(
                 viewModel = affirmationViewModel,
                 modifier = Modifier.padding(innerPadding),
