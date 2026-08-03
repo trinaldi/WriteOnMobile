@@ -30,21 +30,10 @@ fun MainScreen(
                 selectedTab = selectedTab,
                 onTabSelected = { selectedTab = it }
             )
-        },
-        floatingActionButton = {
-            if (selectedTab == 0) {
-                FloatingActionButton(
-                    onClick = { affirmationViewModel.openAddSheet() }
-                ) {
-                    Text("+")
-                }
-            }
         }
     ) { innerPadding ->
         when (selectedTab) {
-            1 -> DiaryScreen(
-                modifier = Modifier.padding(innerPadding)
-            )
+            1 -> DiaryScreen(modifier = Modifier.padding(innerPadding))
             0 -> AffirmationsScreen(
                 viewModel = affirmationViewModel,
                 modifier = Modifier.padding(innerPadding),
