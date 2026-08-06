@@ -45,19 +45,11 @@ fun DiaryScreen(
             .padding(top = 48.dp, start = 20.dp, end = 20.dp)
     ) {
 
-<<<<<<< HEAD
-        Text(
-            text = weekday ?: "",
-            color = Nord8,
-            style = MaterialTheme.typography.titleSmall
-        )
-=======
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
->>>>>>> 40043a5 (]fix]: change font size for date)
 
             Column(
                 modifier = Modifier
@@ -74,13 +66,6 @@ fun DiaryScreen(
                     style = MaterialTheme.typography.titleSmall
                 )
 
-<<<<<<< HEAD
-        Text(
-            text = fullDate ?: "",
-            color = Nord6,
-            style = MaterialTheme.typography.titleMedium
-        )
-=======
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
@@ -89,7 +74,7 @@ fun DiaryScreen(
                     style = MaterialTheme.typography.titleMedium
                 )
             }
+
         }
->>>>>>> 40043a5 (]fix]: change font size for date)
     }
 }
