@@ -43,7 +43,7 @@ fun DiaryScreen(
         Text(
             text = weekday ?: "",
             color = Nord8,
-            style = MaterialTheme.typography.titleLarge
+            style = MaterialTheme.typography.titleSmall
         )
 
         Spacer(modifier = Modifier.height(4.dp))
@@ -51,7 +51,7 @@ fun DiaryScreen(
         Text(
             text = fullDate ?: "",
             color = Nord6,
-            style = MaterialTheme.typography.headlineSmall
+            style = MaterialTheme.typography.titleMedium
         )
     }
 }
