@@ -7,12 +7,13 @@ import com.trinaldi.writeon.WriteOnApplication
 import com.trinaldi.writeon.data.local.TokenManager
 import com.trinaldi.writeon.data.repository.RemoteAffirmationRepository
 import com.trinaldi.writeon.data.repository.RemoteAuthRepository
+import com.trinaldi.writeon.data.repository.RemoteDayRepository
 import com.trinaldi.writeon.ui.affirmation.AffirmationViewModel
 import com.trinaldi.writeon.ui.common.UiEvent
+import com.trinaldi.writeon.ui.day.DayViewModel
 import com.trinaldi.writeon.ui.login.LoginScreen
 import com.trinaldi.writeon.ui.login.LoginViewModel
 import com.trinaldi.writeon.ui.main.MainScreen
-
 @Composable
 fun NavGraph() {
 
@@ -75,6 +76,12 @@ fun NavGraph() {
                 )
             }
 
+            val dayViewModel = remember {
+                DayViewModel(
+                    RemoteDayRepository(apiService)
+                )
+            }
+
             LaunchedEffect(Unit) {
                 affirmationViewModel.events.collect { event ->
                     when (event) {
@@ -89,6 +96,7 @@ fun NavGraph() {
 
             MainScreen(
                 affirmationViewModel = affirmationViewModel,
+                dayViewModel = dayViewModel,
                 onLogout = {
                     navController.navigate("login") {
                         popUpTo(0) { inclusive = true }
