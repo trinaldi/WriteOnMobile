@@ -6,6 +6,8 @@ import com.trinaldi.writeon.data.remote.dto.AffirmationDto
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationDataDto
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationRequestDto
 import com.trinaldi.writeon.data.remote.dto.GetAffirmationResponseDto
+import com.trinaldi.writeon.data.remote.dto.GetDaysDataDto
+import com.trinaldi.writeon.data.remote.dto.GetDaysRequestDto
 import com.trinaldi.writeon.data.remote.dto.GraphQLResponseDto
 import com.trinaldi.writeon.data.remote.dto.LoginRequestDto
 import com.trinaldi.writeon.data.remote.dto.LoginResponseDto
@@ -35,4 +37,9 @@ interface ApiService {
     suspend fun toggleAffirmation(
         @Body request: ToggleAffirmationRequestDto
     ): ToggleAffirmationResponseDto
+
+    @POST(".")
+    suspend fun getDays(
+        @Body request: GetDaysRequestDto
+    ): GraphQLResponseDto<GetDaysDataDto>
 }
