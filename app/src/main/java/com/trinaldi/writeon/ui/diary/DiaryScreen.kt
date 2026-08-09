@@ -31,50 +31,51 @@ fun DiaryScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val day = state.days.firstOrNull()
-    val weekday = day?.let {
-        DateFormatter.weekday(it.date)
-    }
-
-    val fullDate = day?.let {
-        DateFormatter.fullDate(it.date)
-    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(top = 48.dp, start = 20.dp, end = 20.dp)
     ) {
-
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+            if (day != null) {
+                val weekday = DateFormatter.weekday(day.date)
+                val fullDate = DateFormatter.fullDate(day.date)
 
-            Column(
-                modifier = Modifier
-                    .border(
-                        border = BorderStroke(1.dp, Nord6),
-                        shape = RoundedCornerShape(12.dp)
+                Column(
+                    modifier = Modifier
+                        .border(
+                            border = BorderStroke(1.dp, Nord6),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                    horizontalAlignment = Alignment.Start
+                ) {
+                    Text(
+                        text = weekday,
+                        color = Nord8,
+                        style = MaterialTheme.typography.titleSmall
                     )
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
-                horizontalAlignment = Alignment.Start
-            ) {
-                Text(
-                    text = weekday ?: "",
-                    color = Nord8,
-                    style = MaterialTheme.typography.titleSmall
-                )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
 
+                    Text(
+                        text = fullDate,
+                        color = Nord6,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+            } else {
                 Text(
-                    text = fullDate ?: "",
+                    text = "No entries yet",
                     color = Nord6,
                     style = MaterialTheme.typography.titleMedium
                 )
             }
-
         }
     }
 }

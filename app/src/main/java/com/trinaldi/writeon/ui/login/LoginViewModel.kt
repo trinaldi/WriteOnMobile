@@ -30,23 +30,24 @@ class LoginViewModel(
         onSuccess: (LoginResult) -> Unit
     ) {
         viewModelScope.launch {
-
             _uiState.value = _uiState.value.copy(
                 isLoading = true,
                 error = null
             )
 
-            val result = authRepository.login(
+            authRepository.login(
                 _uiState.value.email,
                 _uiState.value.password
-            ).getOrThrow()
-
-            tokenManager.saveToken(result.token)
-            onSuccess(result)
-
-            _uiState.value = _uiState.value.copy(
-                isLoading = false
-            )
+            ).onSuccess { result ->
+                tokenManager.saveToken(result.token)
+                _uiState.value = _uiState.value.copy(isLoading = false)
+                onSuccess(result)
+            }.onFailure { exception ->
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = exception.message ?: "Error while logging in"
+                )
+            }
         }
     }
 }
