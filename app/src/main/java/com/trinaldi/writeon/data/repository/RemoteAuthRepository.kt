@@ -38,6 +38,12 @@ class RemoteAuthRepository(
                 )
             )
 
+            if (!response.errors.isNullOrEmpty()) {
+                val errorMessage = response.errors.firstOrNull()?.message
+                    ?: "Invalid credentials"
+                return Result.failure(Exception(errorMessage))
+            }
+
             val loginUser = response.data?.loginUser
                 ?: return Result.failure(Exception("Empty login response"))
 
